@@ -1,12 +1,13 @@
 function calcular() {
+  console.log("La función calcular() sí se ejecutó");
 
   // 1. Leer ingresos
   const ingresos = {
     M: Number(document.getElementById("ing_M").value),
     N: Number(document.getElementById("ing_N").value),
     V: Number(document.getElementById("ing_V").value),
-    NY: Number(document.getElementById("ing_NY").value),
-    MM: Number(document.getElementById("ing_MM").value)
+    Ñ: Number(document.getElementById("ing_Ñ").value),
+    K: Number(document.getElementById("ing_K").value)
   };
 
   // 2. Leer gastos
@@ -14,8 +15,8 @@ function calcular() {
   const gastoPerro = Number(document.getElementById("perro").value);
 
   // 3. Definir grupos
-  const grupoGatos = ["M", "N", "V", "NY"];
-  const grupoPerro = ["M", "N", "NY", "MM"];
+  const grupoGatos = ["M", "N", "V", "Ñ", "K"];
+  const grupoPerro = ["M", "N", "Ñ", "K"];
 
   // 4. Sumar ingresos por grupo
   const totalGatos = grupoGatos.reduce((suma, p) => suma + ingresos[p], 0);
@@ -26,8 +27,8 @@ function calcular() {
     M: { gatos: 0, perro: 0 },
     N: { gatos: 0, perro: 0 },
     V: { gatos: 0, perro: 0 },
-    NY: { gatos: 0, perro: 0 },
-    MM: { gatos: 0, perro: 0 }
+    Ñ: { gatos: 0, perro: 0 },
+    K: { gatos: 0, perro: 0 }
   };
 
   // 6. Calcular pagos para gatos
@@ -91,8 +92,8 @@ window.onload = function () {
   document.getElementById("ing_M").value = estado.ingresos.M;
   document.getElementById("ing_N").value = estado.ingresos.N;
   document.getElementById("ing_V").value = estado.ingresos.V;
-  document.getElementById("ing_NY").value = estado.ingresos.NY;
-  document.getElementById("ing_MM").value = estado.ingresos.MM;
+  document.getElementById("ing_Ñ").value = estado.ingresos.Ñ;
+  document.getElementById("ing_K").value = estado.ingresos.K;
 
   document.getElementById("gatos").value = estado.gastoGatos;
   document.getElementById("perro").value = estado.gastoPerro;
@@ -117,6 +118,8 @@ window.onload = function () {
   }
 };
 
-if ("serviceWorker" in navigator) {
+if ("serviceWorker" in navigator &&
+  location.hostname !== "localhost" &&
+  location.hostname !== "127.0.0.1") {
   navigator.serviceWorker.register("sw.js");
 }
