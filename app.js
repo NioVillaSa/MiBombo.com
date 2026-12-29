@@ -7,7 +7,8 @@ function calcular() {
     N: Number(document.getElementById("ing_N").value),
     V: Number(document.getElementById("ing_V").value),
     Ñ: Number(document.getElementById("ing_Ñ").value),
-    K: Number(document.getElementById("ing_K").value)
+    K: Number(document.getElementById("ing_K").value),
+    MM: Number(document.getElementById("ing_MM").value)
   };
 
   // 2. Leer gastos
@@ -15,8 +16,8 @@ function calcular() {
   const gastoPerro = Number(document.getElementById("perro").value);
 
   // 3. Definir grupos
-  const grupoGatos = ["M", "N", "V", "Ñ", "K"];
-  const grupoPerro = ["M", "N", "Ñ", "K"];
+  const grupoGatos = ["M", "N", "V", "Ñ", "K", "MM"];
+  const grupoPerro = ["M", "N", "Ñ", "K", "MM"];
 
   // 4. Sumar ingresos por grupo
   const totalGatos = grupoGatos.reduce((suma, p) => suma + ingresos[p], 0);
@@ -28,7 +29,8 @@ function calcular() {
     N: { gatos: 0, perro: 0 },
     V: { gatos: 0, perro: 0 },
     Ñ: { gatos: 0, perro: 0 },
-    K: { gatos: 0, perro: 0 }
+    K: { gatos: 0, perro: 0 },
+    MM: { gatos: 0, perro: 0 }
   };
 
   // 6. Calcular pagos para gatos
@@ -94,6 +96,7 @@ window.onload = function () {
   document.getElementById("ing_V").value = estado.ingresos.V;
   document.getElementById("ing_Ñ").value = estado.ingresos.Ñ;
   document.getElementById("ing_K").value = estado.ingresos.K;
+  document.getElementById("ing_MM").value = estado.ingresos.MM;
 
   document.getElementById("gatos").value = estado.gastoGatos;
   document.getElementById("perro").value = estado.gastoPerro;
